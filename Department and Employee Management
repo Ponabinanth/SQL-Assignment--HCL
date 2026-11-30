@@ -20,3 +20,8 @@ CREATE TABLE employees (
 SELECT employee_id, employee_name, department
 FROM employees
 WHERE status = 'Active';
+
+//
+SELECT department, COUNT(*) AS employee_count
+FROM employees
+GROUP BY department;
