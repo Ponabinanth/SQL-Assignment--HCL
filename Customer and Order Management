@@ -20,7 +20,14 @@ CREATE TABLE orders (
     CHECK (order_amount >= 0),
     CHECK (total_amount >= 0)
 );
-
+CREATE TABLE flights (
+    flight_id INT PRIMARY KEY,
+    flight_name VARCHAR(100),
+    source_city VARCHAR(100),
+    destination_city VARCHAR(100),
+    flight_date DATE,
+    status VARCHAR(30)
+);
 //Find Orders Within Amount Range
 SELECT order_id, customer_name, total_amount
 FROM orders
@@ -44,6 +51,12 @@ SELECT c.customer_name, o.order_id
 FROM customers c
 LEFT JOIN orders o
 ON c.customer_id = o.customer_id;
+
+//
+UPDATE flights
+SET status = 'Delayed'
+WHERE source_city IN ('Chennai', 'Coimbatore')
+AND status = 'Scheduled';
 
 //
 SELECT c.customer_name,
