@@ -11,3 +11,8 @@ VALUES
 (201, 'Arun Kumar', 35, 'Male', 'Chennai'),
 (202, 'Priya Sharma', 29, 'Female', 'Coimbatore'),
 (203, 'Karthik Raj', 42, 'Male', 'Madurai');
+
+//Correct Patient Contact Number
+UPDATE patients
+SET contact_number = '9876543212'
+WHERE patient_id = 1003;
