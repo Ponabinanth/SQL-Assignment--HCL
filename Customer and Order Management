@@ -38,3 +38,9 @@ UPDATE customers
 SET membership = 'Gold',
     discount = 15.00
 WHERE total_spent >= 75000;
+
+//
+SELECT c.customer_name, o.order_id
+FROM customers c
+LEFT JOIN orders o
+ON c.customer_id = o.customer_id;
