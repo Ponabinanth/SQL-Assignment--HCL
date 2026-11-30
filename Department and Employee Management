@@ -40,6 +40,12 @@ GROUP BY department
 HAVING AVG(salary) > 60000;
 
 //
+SELECT e.employee_name, d.department_name
+FROM employees e
+RIGHT JOIN departments d
+ON e.department_id = d.department_id;
+
+//
 SELECT d.department_name,
        FORMAT(SUM(s.amount), 2) AS total_sales
 FROM employees e
