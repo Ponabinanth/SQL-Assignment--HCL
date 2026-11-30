@@ -4,3 +4,6 @@ CREATE TABLE products (
     category VARCHAR(50),
     price DECIMAL(10,2)
 );
+SELECT product_name, price
+FROM products
+WHERE price BETWEEN 1000 AND 5000;
