@@ -27,3 +27,8 @@ FROM employees
 WHERE department IN ('IT', 'Data Science', 'Engineering')
 AND experience_years BETWEEN 3 AND 8
 AND employee_name LIKE '%a%';
+
+//Update department
+UPDATE employees
+SET department = 'Customer Success'
+WHERE department = 'Support';
