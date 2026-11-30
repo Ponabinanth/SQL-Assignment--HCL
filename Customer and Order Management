@@ -4,6 +4,7 @@ CREATE TABLE customers (
     email VARCHAR(150) NOT NULL UNIQUE,
     city VARCHAR(100),
     membership VARCHAR(50),
+    delivery_charge DECIMAL(10,2),
     total_spent DECIMAL(10,2)
 );
 
@@ -33,6 +34,11 @@ SELECT order_id, customer_name, total_amount
 FROM orders
 WHERE order_year = 2025
 AND total_amount BETWEEN 2000 AND 10000;
+
+//
+UPDATE orders
+SET delivery_charge = 75.00
+WHERE total_amount BETWEEN 1000 AND 5000;
 
 //Find Customers by City and Name Pattern
 SELECT customer_id, customer_name, city
