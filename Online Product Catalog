@@ -5,6 +5,20 @@ CREATE TABLE products (
     price DECIMAL(10,2),
     delivery_charge DECIMAL(10,2)
 );
+CREATE TABLE sales (
+    sale_id INT PRIMARY KEY,
+    product_id INT NOT NULL,
+    quantity INT,
+    sale_date DATE,
+    total_amount DECIMAL(10,2),
+
+    FOREIGN KEY (product_id)
+        REFERENCES products(product_id),
+
+    CHECK (quantity > 0),
+    CHECK (total_amount >= 0)
+);
+
 SELECT product_name, price
 FROM products
 WHERE price BETWEEN 1000 AND 5000;
@@ -27,3 +41,9 @@ AND (product_name LIKE 'Smart%'
 UPDATE products
 SET price = price + (price * 0.08)
 WHERE category = 'Laptop';
+
+//
+SELECT product_name,
+       FORMAT(SUM(amount), 2) AS total_sales
+FROM sales
+GROUP BY product_name;
