@@ -15,3 +15,8 @@ CREATE TABLE employees (
         REFERENCES departments(department_id),
     CHECK (salary >= 0)
 );
+//Display employees whose status is Active
+
+SELECT employee_id, employee_name, department
+FROM employees
+WHERE status = 'Active';
