@@ -2,7 +2,9 @@ CREATE TABLE customers (
     customer_id INT PRIMARY KEY,
     customer_name VARCHAR(100) NOT NULL,
     email VARCHAR(150) NOT NULL UNIQUE,
-    city VARCHAR(100)
+    city VARCHAR(100),
+    membership VARCHAR(50),
+    total_spent DECIMAL(10,2)
 );
 
 CREATE TABLE orders (
@@ -30,3 +32,9 @@ SELECT customer_id, customer_name, city
 FROM customers
 WHERE city IN ('Chennai', 'Coimbatore')
 AND customer_name LIKE '%a';
+
+//
+UPDATE customers
+SET membership = 'Gold',
+    discount = 15.00
+WHERE total_spent >= 75000;
